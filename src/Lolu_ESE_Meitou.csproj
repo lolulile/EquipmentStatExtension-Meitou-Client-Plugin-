@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net11.0</TargetFramework>
+<ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable>
+<Version>0.0.42</Version>
+<MeitouDir Condition="'$(MeitouDir)'==''">$(MSBuildProjectDirectory)/../lib</MeitouDir>
+</PropertyGroup>
+<ItemGroup>
+<Reference Include="$(MeitouDir)/0Harmony.dll" Private="false"/>
+<Reference Include="$(MeitouDir)/Meitou.Data.dll" Private="false" />
+<Reference Include="$(MeitouDir)/Meitou.Core.dll" Private="false" />
+<Reference Include="$(MeitouDir)/Meitou.Simulation.dll" Private="false"/>
+<Reference Include="$(MeitouDir)/MeitouClient.dll" Private="false"/>
+</ItemGroup>
+<ItemGroup>
+  <None Update="../For_Mod_Authors/fcs.def" CopyToOutputDirectory="PreserveNewest" TargetPath="fcs.def" />
+</ItemGroup>
+<Target Name="VerifyFcsDefinition" BeforeTargets="BeforeBuild">
+  <GetFileHash Files="$(MSBuildProjectDirectory)/../For_Mod_Authors/fcs.def" Algorithm="SHA256">
+    <Output TaskParameter="Hash" PropertyName="FcsDigest"/>
+  </GetFileHash>
+  <Error Condition="'$(FcsDigest)' != '7E3C1A709DA97594981B2EF36EE424BEA1B04B56D7A4FA24730831830FD316B8'" Text="Expected the original 64-field ESE 0.0.147 definition." />
+</Target>
+<Target Name="StageMod" AfterTargets="Build">
+  <PropertyGroup>
+    <ModDir>$(MSBuildProjectDirectory)/../artifacts/Lolu_ESE_Meitou</ModDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ModFiles Include="$(MSBuildProjectDirectory)/../mod/Lolu_ESE_Meitou/*" />
+  </ItemGroup>
+  <Copy SourceFiles="@(ModFiles);$(TargetPath)" DestinationFolder="$(ModDir)" />
+</Target>
+</Project>

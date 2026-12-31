@@ -1,0 +1,65 @@
+﻿Records,Group,Key,Default,Description
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Attributes,ese strength bonus,0.0,Flat equipment strength bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Attributes,ese toughness bonus,0.0,Fixed toughness bonus from equipment. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Attributes,ese dexterity bonus,0.0,Flat equipment dexterity bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Attributes,ese perception bonus,0.0,Flat equipment perception bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Combat Skill,ese melee attack bonus,0.0,Fixed melee attack bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Combat Skill,ese melee defence bonus,0.0,Fixed melee defence bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Combat Skill,ese dodge bonus,0.0,Fixed dodge bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Combat Skill,ese martial arts bonus,0.0,Fixed martial arts skill bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Ranged Skill,ese turrets bonus,0.0,Flat equipment turrets bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Ranged Skill,ese crossbows bonus,0.0,Flat equipment crossbows bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Ranged Skill,ese friendly fire avoidance bonus,0.0,Flat equipment friendly fire avoidance bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Thievery Skill,ese stealth bonus,0.0,Fixed stealth skill bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Thievery Skill,ese lockpicking bonus,0.0,Fixed lockpicking bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Thievery Skill,ese thieving bonus,0.0,Flat equipment thieving bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Thievery Skill,ese assassination bonus,0.0,Fixed assassination skill bonus from equipment.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Athletics Skill,ese athletics bonus,0.0,Fixed athletics skill bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Athletics Skill,ese swimming bonus,0.0,Fixed swimming skill bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Science Skill,ese medic bonus,0.0,Flat equipment medic bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Science Skill,ese engineering bonus,0.0,Flat equipment engineering bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Science Skill,ese robotics bonus,0.0,Flat equipment robotics bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Science Skill,ese science bonus,0.0,Flat equipment science bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Trade Skill,ese weapon smithing bonus,0.0,Flat equipment weapon smithing bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Trade Skill,ese armour smithing bonus,0.0,Flat equipment armour smithing bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Trade Skill,ese bow smithing bonus,0.0,Flat equipment bow smithing bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Trade Skill,ese labouring bonus,0.0,Flat equipment labouring bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Trade Skill,ese farming bonus,0.0,Flat equipment farming bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE bonus - Trade Skill,ese cooking bonus,0.0,Flat equipment cooking bonus. 0.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Attributes,ese strength mult,1.0,Equipment strength multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Attributes,ese toughness mult,1.0,Equipment toughness multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Attributes,ese dexterity mult,1.0,Equipment dexterity multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Attributes,ese perception mult,1.0,Equipment perception multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Combat Skill,ese melee attack mult,1.0,Equipment melee attack multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Combat Skill,ese melee defence mult,1.0,Equipment melee defence multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Combat Skill,ese dodge mult,1.0,Equipment dodge multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Combat Skill,ese martial arts mult,1.0,Equipment martial arts multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Ranged Skill,ese turrets mult,1.0,Equipment turrets multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Ranged Skill,ese crossbows mult,1.0,Equipment crossbows multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Ranged Skill,ese friendly fire avoidance mult,1.0,Equipment friendly fire avoidance multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Thievery Skill,ese stealth mult,1.0,Equipment stealth multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Thievery Skill,ese lockpicking mult,1.0,Equipment lockpicking multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Thievery Skill,ese thieving mult,1.0,Equipment thieving multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Thievery Skill,ese assassination mult,1.0,Equipment assassination multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Athletics Skill,ese athletics mult,1.0,Equipment athletics multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Athletics Skill,ese swimming mult,1.0,Equipment swimming multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Science Skill,ese medic mult,1.0,Equipment medic multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Science Skill,ese engineering mult,1.0,Equipment engineering multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Science Skill,ese robotics mult,1.0,Equipment robotics multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Science Skill,ese science mult,1.0,Equipment science multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Trade Skill,ese weapon smithing mult,1.0,Equipment weapon smithing multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Trade Skill,ese armour smithing mult,1.0,Equipment armour smithing multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Trade Skill,ese bow smithing mult,1.0,Equipment bow smithing multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Trade Skill,ese labouring mult,1.0,Equipment labouring multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Trade Skill,ese farming mult,1.0,Equipment farming multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE mult - Trade Skill,ese cooking mult,1.0,Equipment cooking multiplier. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE Special,ese critical hit chance,0.0,"Critical hit chance. 0.2 = 20%, 1.0 = 100%, 0.0 = no bonus. Equipped items stack up to 100%. Negative values count as 0."
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE Special,ese indoor combat speed mult,1.0,Additional combat speed multiplier while indoors. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE Special,ese hunger rate mult,1.0,"Hunger rate multiplier. 1.0 = normal, 0.0 = no hunger loss, negative values restore hunger."
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE Special,ese heal rate mult,1.0,Multiplier for the wearer's racial heal rate. 1.0 = no change.
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE Special,ese darkness penalty reduction,0.0,"Reduces darkness penalties without emitting light. 0.0 = no change, 0.2 = 20% reduction, 0.5 = 50% reduction, 1.0 = no darkness penalty. Equipped items stack up to 100%. Negative values count as 0."
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE weather protection,ese acid protection,-1.0,"Replaces this item's vanilla acid protection. 0.2 = 20%, 1.0 = 100%, 0 = no protection, -1 = keep vanilla protection (0% if none)."
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE weather protection,ese burning protection,-1.0,"Replaces this item's vanilla burning protection. 0.2 = 20%, 1.0 = 100%, 0 = no protection, -1 = keep vanilla protection (0% if none)."
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE weather protection,ese duststorm protection,-1.0,"Replaces this item's vanilla duststorm protection. 0.2 = 20%, 1.0 = 100%, 0 = no protection, -1 = keep vanilla protection (0% if none)."
+"ARMOUR,WEAPON,CROSSBOW,CONTAINER,ITEM,LIMB_REPLACEMENT",ESE weather protection,ese gas protection,-1.0,"Replaces this item's vanilla gas protection. 0.2 = 20%, 1.0 = 100%, 0 = no protection, -1 = keep vanilla protection (0% if none)."
+CROSSBOW,damage,armour penetration,0.0,"Crossbow armour penetration. 0.2 = 20% less harpoon resistance, 1.0 = 100% penetration, 0.0 = no change. Negative values increase harpoon resistance."
