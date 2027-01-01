@@ -36,9 +36,9 @@ internal static class Indoor
         for(int i=0;i<stats.Count;i++){
             var row=stats[i];
             if(row.Stat!=Meitou.Data.Gameplay.Bodies.StatsEnumerated.Dexterity)continue;
-            var label=EseText.Indoor[EseText.Current]+":";
+            var label=EseText.Label(EseText.Indoor[EseText.Current])+":";
             var tip=row.Tip.ToList();
-            var ink=factor>1?"#a8b774":"#bf4834";
+            var ink=TextColors.Ink(factor>1);
             tip.Insert(Math.Min(2,tip.Count),(label,ink+FormattableString.Invariant($"{factor:F2}x")));
             var copy=stats.ToArray();
             copy[i]=row with {Tip=tip};

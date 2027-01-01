@@ -14,8 +14,13 @@ namespace Lolu.ESE;
 
 public sealed class Plugin : IMod
 {
+    public static Options Settings { get; private set; } = new();
     public void Initialize(ModContext context)
     {
+        Settings = new();
+        Options.RegisterTranslations(context);
+        context.AddSettings(Settings);
+        context.Log($"[ESE] v0.0.45 settings ShowEseLabel={Settings.ShowEseLabel} UseEseTextColors={Settings.UseEseTextColors}");
         try { TipLimit.Apply(context.Harmony); context.Log("[ESE8] Item tooltip limit 8 -> 64"); }
         catch(Exception ex) { context.Log("[ESE8] Tooltip limit unchanged: "+ex.Message); }
         Order.Install(context.Harmony,context.Log);
@@ -296,16 +301,17 @@ internal sealed class Tips(ModContext context,ItemFields itemCache) : IUiExtensi
             FcsRecordType.Container => "Dodge skill effect",
             _ => "Weight" };
         bool ja=EseText.Current==1;
-        return ItemRows(effects,special,ja,after);
+        var rows=ItemRows(effects,special,ja,after);
+        return Plugin.Settings.UseEseTextColors || !WeatherPatch.Integrated ? rows : TextColors.Native(rows,type);
     }
     internal static IEnumerable<UiItemTooltipLine> ItemRows(Effect[] effects,Special special,bool ja,string after)
     {
         var lines=Describe(effects,ja,after).Concat(HungerPatch.Rows(special.Hunger,ja,after));
-        if(special.Heal!=1)lines=lines.Concat(Format("-"+EseText.Heal[EseText.Lang(ja)],after,special.Heal,0));
-        if(special.Dark>0)lines=lines.Append(new UiItemTooltipLine("-"+EseText.Dark[EseText.Lang(ja)],FormattableString.Invariant($"{special.Dark*100:0.##}%")){After=after,Style=new UiLineStyle(Value:new Vector4(168,183,116,255)/255f)});
-        if(special.Indoor!=1)lines=lines.Concat(Format("-"+EseText.Indoor[EseText.Lang(ja)],after,special.Indoor,0));
-        if(special.Pen!=0)lines=lines.Append(new UiItemTooltipLine("-"+EseText.Pen[EseText.Lang(ja)],FormattableString.Invariant($"{special.Pen*100d:0.##}%")){After=after,Style=new UiLineStyle(Value:(special.Pen>0?new Vector4(168,183,116,255):new Vector4(191,72,52,255))/255f)});
-        if(special.Crit>0)lines=lines.Append(new UiItemTooltipLine("-"+EseText.Crit[EseText.Lang(ja)],FormattableString.Invariant($"{special.Crit*100:0.##}%")){After=after,Style=new UiLineStyle(Value:new Vector4(168,183,116,255)/255f)});
+        if(special.Heal!=1)lines=lines.Concat(Format("-"+EseText.Label(EseText.Heal[EseText.Lang(ja)]),after,special.Heal,0));
+        if(special.Dark>0)lines=lines.Append(new UiItemTooltipLine("-"+EseText.Label(EseText.Dark[EseText.Lang(ja)]),FormattableString.Invariant($"{special.Dark*100:0.##}%")){After=after,Style=new UiLineStyle(Value:new Vector4(168,183,116,255)/255f)});
+        if(special.Indoor!=1)lines=lines.Concat(Format("-"+EseText.Label(EseText.Indoor[EseText.Lang(ja)]),after,special.Indoor,0));
+        if(special.Pen!=0)lines=lines.Append(new UiItemTooltipLine("-"+EseText.Label(EseText.Pen[EseText.Lang(ja)]),FormattableString.Invariant($"{special.Pen*100d:0.##}%")){After=after,Style=new UiLineStyle(Value:(special.Pen>0?new Vector4(168,183,116,255):new Vector4(191,72,52,255))/255f)});
+        if(special.Crit>0)lines=lines.Append(new UiItemTooltipLine("-"+EseText.Label(EseText.Crit[EseText.Lang(ja)]),FormattableString.Invariant($"{special.Crit*100:0.##}%")){After=after,Style=new UiLineStyle(Value:new Vector4(168,183,116,255)/255f)});
         if(WeatherPatch.Integrated)return lines;
         return lines.Concat(special.Describe(ja,after));
     }
@@ -315,7 +321,7 @@ internal sealed class Tips(ModContext context,ItemFields itemCache) : IUiExtensi
         {
             var d=Catalog.All[e.Index];
             string name=EseText.Stat(e.Index,EseText.Lang(ja));
-            foreach(var row in Format("-"+name+" (ESE)",after,e.Mult,e.Add))yield return row;
+            foreach(var row in Format("-"+name+EseText.Suffix,after,e.Mult,e.Add))yield return row;
         }
     }
     internal static UiItemTooltipLine[] Format(string label,string after,float mult,float add)
@@ -362,6 +368,11 @@ internal static class TipLimit
 // Rows follow Catalog.All. Locale columns follow RE_Kenshi ESE 0.0.147.
 internal static class EseText
 {
+    // Only ESE's own resource strings carry our marker. Keep punctuation and native names intact.
+    internal static string Suffix => Plugin.Settings.ShowEseLabel ? " (ESE)" : "";
+    internal static string Label(string marked) => Plugin.Settings.ShowEseLabel
+        ? marked : marked.Replace(" (ESE)", "", StringComparison.Ordinal);
+
     internal static int Code(string? code) => code switch { "en_GB"=>0,"ja_JP"=>1,"zh_CN"=>2,"de_DE"=>3,"fr_FR"=>4,"ru_RU"=>5,"pt_BR"=>6,"es_ES"=>7,"ko_KR"=>8,_=>Short(code)};
     static int Short(string? code)=>code?.Split('_','-')[0].ToLowerInvariant() switch {
         "ja"=>1,"zh"=>2,"de"=>3,"fr"=>4,"ru"=>5,"pt"=>6,"es"=>7,"ko"=>8,_=>0};

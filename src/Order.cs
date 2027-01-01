@@ -147,15 +147,15 @@ internal static class Order
         if(stat==S.MeleeAttack && rows.Count>0)
             rows[^1]=(rows[^1].Key,((int)after).ToString()+"%");
         rows.Add(ModifierRow(e,ja));
-        rows.Add((EseText.Total[EseText.Lang(ja)],(after==0?"":Ink(after>0))+FormattableString.Invariant($"{after:0.##}")));
+        rows.Add((EseText.Total[EseText.Lang(ja)],(after==0||!Plugin.Settings.UseEseTextColors?"":Ink(after>0))+FormattableString.Invariant($"{after:0.##}")));
         return rows;
     }
-    static string Ink(bool positive)=>positive?"#a8b774":"#bf4834";
+    static string Ink(bool positive)=>TextColors.Ink(positive);
     static (string,string) ModifierRow(Effect e,bool ja)
     {
         string mult=e.Mult==1?"":Ink(e.Mult>1)+FormattableString.Invariant($"{e.Mult:F2}x");
         string add=e.Add==0?"":Ink(e.Add>0)+FormattableString.Invariant($"{e.Add:+0.##;-0.##;0}");
-        return (EseText.Mod[EseText.Lang(ja)],mult+(mult!=""&&add!=""?" ":"")+add);
+        return (EseText.Label(EseText.Mod[EseText.Lang(ja)]),mult+(mult!=""&&add!=""?" ":"")+add);
     }
     // CurrentSkillView is a struct. Give each modified snapshot its own non-interned
     // translation key (same text) to keep its tooltip terms isolated across frames.
@@ -190,6 +190,7 @@ internal static class Order
     // One last rendered fallback per catalog slot per UI thread. No snapshot references.
     struct TipSlot {
         internal int Base,Total,Lang,AddBits,MultBits;
+        internal bool ShowLabel,UseColors;
         internal string? Text,NegativeSign;
     }
     [ThreadStatic] static TipSlot[]? detailSlots;
@@ -204,14 +205,15 @@ internal static class Order
         int add=BitConverter.SingleToInt32Bits(effect.Add), mult=BitConverter.SingleToInt32Bits(effect.Mult);
         string? sign=start<0||total<0?System.Globalization.NumberFormatInfo.CurrentInfo.NegativeSign:null;
         ref var slot=ref (detailSlots??=new TipSlot[Catalog.All.Length])[effect.Index];
-        if(slot.Text!=null && slot.Base==start && slot.Total==total && slot.Lang==lang &&
+        bool showLabel=Plugin.Settings.ShowEseLabel, useColors=Plugin.Settings.UseEseTextColors;
+        if(slot.Text!=null && slot.ShowLabel==showLabel && slot.UseColors==useColors && slot.Base==start && slot.Total==total && slot.Lang==lang &&
             slot.AddBits==add && slot.MultBits==mult && slot.NegativeSign==sign){
             __result=slot.Text;
             return;
         }
         var row=ModifierRow(effect,ja);
         __result=EseText.Base[lang]+"\t"+start+"\n"+row.Item1+"\t"+row.Item2+"\n"+EseText.Total[lang]+"\t"+total;
-        slot=new TipSlot{Base=start,Total=total,Lang=lang,AddBits=add,MultBits=mult,NegativeSign=sign,Text=__result};
+        slot=new TipSlot{ShowLabel=showLabel,UseColors=useColors,Base=start,Total=total,Lang=lang,AddBits=add,MultBits=mult,NegativeSign=sign,Text=__result};
     }
     static void TrainedSkills(CharacterStats __1,ref IReadOnlyList<float> __result)
     {

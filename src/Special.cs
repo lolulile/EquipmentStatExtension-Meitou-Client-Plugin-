@@ -33,7 +33,7 @@ internal readonly record struct Special(FcsRecordType Type,Vector4 Weather,float
         for(int i=0;i<4;i++){
             float v=Weather[i]; if(v<0)continue;
             var ink=(v>0?new Vector4(168,183,116,255):new Vector4(191,72,52,255))/255f;
-            yield return new UiItemTooltipLine("-"+(i switch {0=>EseText.Acid,1=>EseText.Burn,2=>EseText.Dust,_=>EseText.Gas})[EseText.Lang(ja)]+" (ESE)",FormattableString.Invariant($"{v*100:0.##}%"))
+            yield return new UiItemTooltipLine("-"+(i switch {0=>EseText.Acid,1=>EseText.Burn,2=>EseText.Dust,_=>EseText.Gas})[EseText.Lang(ja)]+EseText.Suffix,FormattableString.Invariant($"{v*100:0.##}%"))
                 {After=after,Style=new UiLineStyle(Value:ink)};
         }
     }
@@ -124,9 +124,11 @@ internal static class WeatherPatch
             var t=typeof(UiHost).Assembly.GetType("Meitou.Game.Ui.TooltipRuntime",true)!;
             var target=AccessTools.Method(t,"AddModRows");
             recordId=target.GetParameters()[1].ParameterType.GetProperty("Record")??throw new MissingMemberException("ItemTip.Record");
-            h.Patch(target,prefix:new HarmonyMethod(typeof(WeatherPatch),nameof(BeforeMods)));
+            if(target.GetParameters()[0].ParameterType!=typeof(List<TooltipLine>))throw new MissingMethodException("AddModRows(List<TooltipLine>, ItemTip)");
+            h.Patch(target,prefix:new HarmonyMethod(typeof(WeatherPatch),nameof(BeforeMods)),
+                postfix:new HarmonyMethod(typeof(TextColors),nameof(TextColors.AfterMods)));
             Integrated=true;
             log("[ESE9B] Armour tooltip override installed");
-        }catch(Exception ex){log("[ESE9B] Native tooltip rows unchanged: "+ex.Message);}
+        }catch(Exception ex){log("[ESE9B] Native tooltip rows and item colors unavailable: "+ex.Message);}
     }
 }

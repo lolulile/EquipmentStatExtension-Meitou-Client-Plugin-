@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <MeitouDir Condition="'$(MeitouDir)'==''">$(MSBuildThisFileDirectory)lib</MeitouDir>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+</Project>

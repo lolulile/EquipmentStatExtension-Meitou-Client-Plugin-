@@ -56,7 +56,7 @@ internal static class HungerPatch
     internal static IEnumerable<UiItemTooltipLine> Rows(float m,bool ja,string after)
     {
         if(m==1)yield break;
-        yield return new UiItemTooltipLine("-"+EseText.Hunger[EseText.Lang(ja)],Format(m)){
+        yield return new UiItemTooltipLine("-"+EseText.Label(EseText.Hunger[EseText.Lang(ja)]),Format(m)){
             After=after,Style=new UiLineStyle(Value:(m<1?new Vector4(168,183,116,255):new Vector4(191,72,52,255))/255f)};
     }
     internal static void Hud(MedicalState __2,ref HudView __result)
@@ -66,7 +66,7 @@ internal static class HungerPatch
         if(!float.IsFinite(rate))return;
         var tips=__result.ExtendedTips;
         bool ja=Meitou.Localisation.Loc.Language.Code.StartsWith("ja",StringComparison.OrdinalIgnoreCase);
-        if(tips!=null)tips=tips with {Hunger=[..tips.Hunger,(EseText.Mod[EseText.Lang(ja)],(state.Rate<1?"#a8b774":"#bf4834")+Format(state.Rate))]};
+        if(tips!=null)tips=tips with {Hunger=[..tips.Hunger,(EseText.Label(EseText.Mod[EseText.Lang(ja)]),TextColors.Ink(state.Rate<1)+Format(state.Rate))]};
         __result=__result with {Extended=ext with {HungerRate=rate},ExtendedTips=tips};
     }
     // The medical row alone uses the recovery arrow. Keep actual Fed and malnutrition checks unchanged.
